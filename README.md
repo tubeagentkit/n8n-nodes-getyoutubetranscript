@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="https://getyoutubetranscript.com"><b>Get a free API key</b></a> (100 credits, no card) ·
+  <a href="https://getyoutubetranscript.com"><b>Get an API key</b></a> (<a href="https://getyoutubetranscript.com/pricing">pricing</a>) ·
   <a href="https://getyoutubetranscript.com/docs">API docs</a> ·
   <a href="./examples/workflows/summarize-youtube-video-with-ai.json">Example workflow</a> ·
   <a href="./docs/demo.mp4">Demo video</a>
@@ -102,7 +102,7 @@ The node authenticates with a **GetYouTubeTranscript API** credential — a sing
 
 ### Get a key from the dashboard
 
-1. Sign up for free at [getyoutubetranscript.com](https://getyoutubetranscript.com) — 100 free credits, no card required.
+1. Sign up at [getyoutubetranscript.com](https://getyoutubetranscript.com). See [pricing](https://getyoutubetranscript.com/pricing) for plans and credits.
 2. Grab your key from the [dashboard](https://getyoutubetranscript.com/dashboard). Keys look like `sk_live_...`.
 3. In n8n, create a new **GetYouTubeTranscript API** credential and paste the key in.
 
