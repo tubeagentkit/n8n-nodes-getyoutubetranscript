@@ -12,7 +12,8 @@ export class GetYouTubeTranscript implements INodeType {
 		group: ['input'],
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
-		description: 'Get YouTube transcripts, search, channel, and playlist data via the GetYouTubeTranscript API',
+		description:
+			'Get YouTube transcripts, video, comment, search, channel and playlist data, plus TikTok transcripts, via the GetYouTubeTranscript API',
 		defaults: {
 			name: 'GetYouTubeTranscript',
 		},
@@ -43,6 +44,7 @@ export class GetYouTubeTranscript implements INodeType {
 					{ name: 'Playlist', value: 'playlist' },
 					{ name: 'Search', value: 'search' },
 					{ name: 'Transcript', value: 'transcript' },
+					{ name: 'Video', value: 'video' },
 				],
 				default: 'transcript',
 			},
@@ -103,8 +105,98 @@ export class GetYouTubeTranscript implements INodeType {
 							},
 						},
 					},
+					{
+						name: 'Get Transcript Languages',
+						value: 'getTranscriptLanguages',
+						action: 'Get transcript languages',
+						description:
+							'List the caption languages a video offers, manual and auto-generated (1 credit). An empty list means captions are off.',
+						routing: {
+							request: {
+								method: 'GET',
+								url: '/transcript/languages',
+							},
+						},
+					},
+					{
+						name: 'Get TikTok Transcript',
+						value: 'getTikTokTranscript',
+						action: 'Get a tiktok video transcript',
+						description: "Get a TikTok video's captions with start times (1 credit, not charged if it has none)",
+						routing: {
+							request: {
+								method: 'GET',
+								url: '/tiktok/transcript',
+							},
+						},
+					},
 				],
 				default: 'getTranscript',
+			},
+
+			// ---------------------------------------------------------------
+			// Operation - Video
+			// ---------------------------------------------------------------
+			{
+				displayName: 'Operation',
+				name: 'operation',
+				type: 'options',
+				noDataExpression: true,
+				displayOptions: {
+					show: { resource: ['video'] },
+				},
+				options: [
+					{
+						name: 'Get Related Videos',
+						value: 'getRelatedVideos',
+						action: 'Get related videos',
+						description: 'Get the videos YouTube suggests next to a video (1 credit)',
+						routing: {
+							request: {
+								method: 'GET',
+								url: '/video/related',
+							},
+						},
+					},
+					{
+						name: 'Get Video Comments',
+						value: 'getVideoComments',
+						action: 'Get video comments',
+						description: "Get a page of a video's comments, top comments first (1 credit per page)",
+						routing: {
+							request: {
+								method: 'GET',
+								url: '/video/comments',
+							},
+						},
+					},
+					{
+						name: 'Get Video Details',
+						value: 'getVideoDetails',
+						action: 'Get video details',
+						description:
+							"Get a video's title, description, channel, views, likes, upload date, duration, thumbnails and tags (1 credit)",
+						routing: {
+							request: {
+								method: 'GET',
+								url: '/video',
+							},
+						},
+					},
+					{
+						name: 'Get Video Dislikes',
+						value: 'getVideoDislikes',
+						action: 'Get video dislikes',
+						description: 'Get estimated likes and dislikes for a video (1 credit)',
+						routing: {
+							request: {
+								method: 'GET',
+								url: '/video/dislikes',
+							},
+						},
+					},
+				],
+				default: 'getVideoDetails',
 			},
 
 			// ---------------------------------------------------------------
@@ -148,6 +240,18 @@ export class GetYouTubeTranscript implements INodeType {
 				},
 				options: [
 					{
+						name: 'Get Channel Banner',
+						value: 'getChannelBanner',
+						action: 'Get channel banner',
+						description: "Get a channel's banner (original, largest and every crop size) and avatar (1 credit)",
+						routing: {
+							request: {
+								method: 'GET',
+								url: '/channel/banner',
+							},
+						},
+					},
+					{
 						name: 'Get Channel Latest Videos',
 						value: 'getChannelLatestVideos',
 						action: 'Get channel latest videos',
@@ -156,6 +260,30 @@ export class GetYouTubeTranscript implements INodeType {
 							request: {
 								method: 'GET',
 								url: '/channel/latest',
+							},
+						},
+					},
+					{
+						name: 'List Channel Playlists',
+						value: 'listChannelPlaylists',
+						action: 'List channel playlists',
+						description: "List a channel's playlists, paginated (1 credit)",
+						routing: {
+							request: {
+								method: 'GET',
+								url: '/channel/playlists',
+							},
+						},
+					},
+					{
+						name: 'List Channel Posts',
+						value: 'listChannelPosts',
+						action: 'List channel posts',
+						description: "List a channel's community posts, paginated (1 credit)",
+						routing: {
+							request: {
+								method: 'GET',
+								url: '/channel/posts',
 							},
 						},
 					},
@@ -239,7 +367,7 @@ export class GetYouTubeTranscript implements INodeType {
 				placeholder: 'https://www.youtube.com/watch?v=jNQXAC9IVRw',
 				description: 'YouTube video URL (full or short) or an 11-character video ID',
 				displayOptions: {
-					show: { resource: ['transcript'], operation: ['getTranscript'] },
+					show: { resource: ['transcript'], operation: ['getTranscript', 'getTranscriptLanguages'] },
 				},
 				routing: {
 					send: { type: 'query', property: 'v' },
@@ -319,6 +447,58 @@ export class GetYouTubeTranscript implements INodeType {
 					'A long AI transcript is made in the background. Wait up to this many seconds for it, checking every 5 seconds (free). If it is not ready by then, or this is 0, the output is the job (job.job_id, job.status) to check later.',
 				displayOptions: {
 					show: { resource: ['transcript'], operation: ['getTranscript'], mode: ['auto', 'generate'] },
+				},
+			},
+
+			// ---------------------------------------------------------------
+			// Fields - Get TikTok Transcript
+			// ---------------------------------------------------------------
+			{
+				displayName: 'TikTok Video',
+				name: 'url',
+				type: 'string',
+				required: true,
+				default: '',
+				placeholder: 'https://www.tiktok.com/@scout2015/video/6718335390845095173',
+				description: 'TikTok video URL, short link (vm.tiktok.com/...), or numeric video ID',
+				displayOptions: {
+					show: { resource: ['transcript'], operation: ['getTikTokTranscript'] },
+				},
+				routing: {
+					send: { type: 'query', property: 'url' },
+				},
+			},
+
+			// ---------------------------------------------------------------
+			// Fields - Video
+			// ---------------------------------------------------------------
+			{
+				displayName: 'Video',
+				name: 'v',
+				type: 'string',
+				required: true,
+				default: '',
+				placeholder: 'https://www.youtube.com/watch?v=jNQXAC9IVRw',
+				description: 'YouTube video URL (full or short) or an 11-character video ID',
+				displayOptions: {
+					show: { resource: ['video'] },
+				},
+				routing: {
+					send: { type: 'query', property: 'v' },
+				},
+			},
+			{
+				displayName: 'Continuation',
+				name: 'continuation',
+				type: 'string',
+				default: '',
+				description:
+					'Opaque continuation token from a previous response\'s "continuation_token", used with the same Video to fetch the next page of comments',
+				displayOptions: {
+					show: { resource: ['video'], operation: ['getVideoComments'] },
+				},
+				routing: {
+					send: { type: 'query', property: 'continuation', value: '={{$value || undefined}}' },
 				},
 			},
 
@@ -443,7 +623,7 @@ export class GetYouTubeTranscript implements INodeType {
 				placeholder: '@mkbhd',
 				description: 'Channel @handle, channel URL, or UC... channel ID.',
 				displayOptions: {
-					show: { resource: ['channel'], operation: ['getChannelLatestVideos'] },
+					show: { resource: ['channel'], operation: ['getChannelLatestVideos', 'getChannelBanner'] },
 				},
 				routing: {
 					send: { type: 'query', property: 'channel' },
@@ -498,7 +678,7 @@ export class GetYouTubeTranscript implements INodeType {
 			},
 
 			// ---------------------------------------------------------------
-			// Fields - List Channel Videos
+			// Fields - List Channel Videos, Playlists, Posts
 			// ---------------------------------------------------------------
 			{
 				displayName: 'Channel',
@@ -509,7 +689,10 @@ export class GetYouTubeTranscript implements INodeType {
 				description:
 					'Channel @handle, URL, or UC... channel ID. Required unless "Continuation" is set.',
 				displayOptions: {
-					show: { resource: ['channel'], operation: ['listChannelVideos'] },
+					show: {
+						resource: ['channel'],
+						operation: ['listChannelVideos', 'listChannelPlaylists', 'listChannelPosts'],
+					},
 				},
 				routing: {
 					send: { type: 'query', property: 'channel', value: '={{$value || undefined}}' },
@@ -522,7 +705,10 @@ export class GetYouTubeTranscript implements INodeType {
 				default: '',
 				description: 'Opaque continuation token from a previous response\'s "continuation_token", used to fetch the next page instead of the first page',
 				displayOptions: {
-					show: { resource: ['channel'], operation: ['listChannelVideos'] },
+					show: {
+						resource: ['channel'],
+						operation: ['listChannelVideos', 'listChannelPlaylists', 'listChannelPosts'],
+					},
 				},
 				routing: {
 					send: { type: 'query', property: 'continuation', value: '={{$value || undefined}}' },

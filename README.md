@@ -49,16 +49,25 @@ An n8n AI Agent using the GetYouTubeTranscript node as a tool to fetch and summa
 
 ## What this is
 
-This package adds one node — **GetYouTubeTranscript** — with eight operations mapped to the [GetYouTubeTranscript API](https://getyoutubetranscript.com/docs):
+This package adds one node — **GetYouTubeTranscript** — with seventeen operations mapped to the [GetYouTubeTranscript API](https://getyoutubetranscript.com/docs):
 
 | Operation | Endpoint | Cost |
 |---|---|---|
 | Get Transcript | `GET /transcript` | 1 credit (AI transcripts: 3 per minute of video) |
+| Get Transcript Languages | `GET /transcript/languages` | 1 credit |
+| Get TikTok Transcript | `GET /tiktok/transcript` | 1 credit (not charged if the video has no captions) |
+| Get Video Details | `GET /video` | 1 credit |
+| Get Video Comments | `GET /video/comments` | 1 credit per page |
+| Get Video Dislikes | `GET /video/dislikes` | 1 credit |
+| Get Related Videos | `GET /video/related` | 1 credit |
 | Search YouTube | `GET /search` | 1 credit |
 | Resolve Channel | `GET /resolve` | 1 credit |
 | Get Channel Latest Videos | `GET /channel/latest` | 1 credit |
+| Get Channel Banner | `GET /channel/banner` | 1 credit |
 | Search Channel Videos | `GET /channel/search` | 1 credit |
 | List Channel Videos | `GET /channel/videos` | 1 credit |
+| List Channel Playlists | `GET /channel/playlists` | 1 credit |
+| List Channel Posts | `GET /channel/posts` | 1 credit |
 | List Playlist Videos | `GET /playlist` | 1 credit |
 | Get Credits | `GET /credits` | Free |
 
