@@ -240,6 +240,19 @@ export class GetYouTubeTranscript implements INodeType {
 				},
 				options: [
 					{
+						name: 'Get Channel About',
+						value: 'getChannelAbout',
+						action: 'Get channel about',
+						description:
+							"Get a channel's About panel: exact lifetime views and video count, subscribers, join date, country and links (1 credit)",
+						routing: {
+							request: {
+								method: 'GET',
+								url: '/channel/about',
+							},
+						},
+					},
+					{
 						name: 'Get Channel Banner',
 						value: 'getChannelBanner',
 						action: 'Get channel banner',
@@ -248,6 +261,19 @@ export class GetYouTubeTranscript implements INodeType {
 							request: {
 								method: 'GET',
 								url: '/channel/banner',
+							},
+						},
+					},
+					{
+						name: 'Get Channel History',
+						value: 'getChannelHistory',
+						action: 'Get channel history',
+						description:
+							"Get a channel's daily subscribers, views and video count over time, one point per UTC day from when we first saw it (1 credit)",
+						routing: {
+							request: {
+								method: 'GET',
+								url: '/channel/history',
 							},
 						},
 					},
@@ -612,7 +638,7 @@ export class GetYouTubeTranscript implements INodeType {
 			},
 
 			// ---------------------------------------------------------------
-			// Fields - Get Channel Latest Videos
+			// Fields - Get Channel Latest Videos, Banner, About, History
 			// ---------------------------------------------------------------
 			{
 				displayName: 'Channel',
@@ -623,10 +649,33 @@ export class GetYouTubeTranscript implements INodeType {
 				placeholder: '@mkbhd',
 				description: 'Channel @handle, channel URL, or UC... channel ID.',
 				displayOptions: {
-					show: { resource: ['channel'], operation: ['getChannelLatestVideos', 'getChannelBanner'] },
+					show: {
+						resource: ['channel'],
+						operation: [
+							'getChannelLatestVideos',
+							'getChannelBanner',
+							'getChannelAbout',
+							'getChannelHistory',
+						],
+					},
 				},
 				routing: {
 					send: { type: 'query', property: 'channel' },
+				},
+			},
+			{
+				displayName: 'Days',
+				name: 'days',
+				type: 'number',
+				typeOptions: { minValue: 1, maxValue: 3650 },
+				default: 365,
+				description:
+					'How many days back to return (1-3650). History starts the day the channel was first looked up on GetYouTubeTranscript, so a new channel returns one point.',
+				displayOptions: {
+					show: { resource: ['channel'], operation: ['getChannelHistory'] },
+				},
+				routing: {
+					send: { type: 'query', property: 'days', value: '={{$value || undefined}}' },
 				},
 			},
 

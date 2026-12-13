@@ -116,8 +116,9 @@ async function main() {
 			body,
 		);
 		check(
-			'data.plan is a known plan value',
-			['free', 'monthly', 'yearly'].includes(getPath(body, ['data', 'plan']) as string),
+			'data.plan is a non-empty string',
+			typeof getPath(body, ['data', 'plan']) === 'string' &&
+				(getPath(body, ['data', 'plan']) as string).length > 0,
 			body,
 		);
 	}

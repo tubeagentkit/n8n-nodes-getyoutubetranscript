@@ -49,7 +49,7 @@ An n8n AI Agent using the GetYouTubeTranscript node as a tool to fetch and summa
 
 ## What this is
 
-This package adds one node — **GetYouTubeTranscript** — with seventeen operations mapped to the [GetYouTubeTranscript API](https://getyoutubetranscript.com/docs):
+This package adds one node — **GetYouTubeTranscript** — with nineteen operations mapped to the [GetYouTubeTranscript API](https://getyoutubetranscript.com/docs):
 
 | Operation | Endpoint | Cost |
 |---|---|---|
@@ -64,12 +64,16 @@ This package adds one node — **GetYouTubeTranscript** — with seventeen opera
 | Resolve Channel | `GET /resolve` | 1 credit |
 | Get Channel Latest Videos | `GET /channel/latest` | 1 credit |
 | Get Channel Banner | `GET /channel/banner` | 1 credit |
+| Get Channel About | `GET /channel/about` | 1 credit |
+| Get Channel History | `GET /channel/history` | 1 credit |
 | Search Channel Videos | `GET /channel/search` | 1 credit |
 | List Channel Videos | `GET /channel/videos` | 1 credit |
 | List Channel Playlists | `GET /channel/playlists` | 1 credit |
 | List Channel Posts | `GET /channel/posts` | 1 credit |
 | List Playlist Videos | `GET /playlist` | 1 credit |
 | Get Credits | `GET /credits` | Free |
+
+**Get Channel About** returns the channel's About panel: exact lifetime views (`data.total_views`), exact video count, subscribers, join date, country and the creator's links. **Get Channel History** returns `data.points`, one `{date, subscribers, total_views, videos}` item per UTC day, oldest first, for the last **Days** days (1-3650, default 365). History starts the day a channel was first looked up on GetYouTubeTranscript (`data.tracking_since`), so a channel seen for the first time returns one point and grows by one a day.
 
 **Get Transcript** has an optional **Include Timestamps** toggle (off by default). When on, the output gains a `data.segments` array with one `{start, duration, text}` item per caption line, with times in seconds. It still costs 1 credit, and with the toggle off the request and response are unchanged.
 
