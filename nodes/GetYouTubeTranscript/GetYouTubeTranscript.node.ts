@@ -550,7 +550,7 @@ export class GetYouTubeTranscript implements INodeType {
 				name: 'pageCursor',
 				type: 'string',
 				default: '',
-				description: 'Opaque continuation value from a previous response\'s "pagination.next_page_token", used to fetch the next page instead of a fresh "Query"',
+				description: 'Opaque continuation value from a previous response\'s "data.continuation_token", used to fetch the next page instead of a fresh "Query"',
 				displayOptions: {
 					show: { resource: ['search'], operation: ['searchYoutube'] },
 				},
