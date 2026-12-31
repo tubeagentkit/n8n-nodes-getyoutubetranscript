@@ -154,7 +154,7 @@ Another pattern, "summarize a channel's latest video":
 3. A second **GetYouTubeTranscript** node, operation **Get Transcript**, `Video` = `{{ $json.data.videos_sections[0].videos[0].id }}` (the newest video) — returns the full transcript.
 4. Feed the transcript into an **AI/LLM node** (OpenAI, Anthropic, etc.) to summarize it.
 
-Pagination endpoints (`Search YouTube`, `Search Channel Videos`, `List Channel Videos`, `List Playlist Videos`) return an opaque `continuation_token` / `next_page_token` in their response — wire that into a **Loop Over Items** or a manual loop, feeding it back into the `Continuation` / `Page Token` field to walk subsequent pages.
+Pagination endpoints (`Search YouTube`, `Search Channel Videos`, `List Channel Videos`, `List Playlist Videos`) return an opaque `data.continuation_token` in their response — wire that into a **Loop Over Items** or a manual loop, feeding it back into the `Continuation` / `Page Token` field to walk subsequent pages.
 
 ## Ready-made workflows without this node
 
