@@ -95,19 +95,25 @@ Failed and rate-limited requests are never charged. Full API reference: [getyout
 
 ## Install
 
-### n8n Cloud / self-hosted UI (community node install)
+### Self-hosted n8n, from the UI
+
+You need the Owner or Admin role.
 
 1. Go to **Settings → Community Nodes**.
 2. Click **Install a community node**.
 3. Enter `n8n-nodes-getyoutubetranscript` and confirm.
 
-### Self-hosted, via npm
+### Self-hosted n8n, via npm
 
 ```bash
 npm install n8n-nodes-getyoutubetranscript
 ```
 
 Then restart your n8n instance so it picks up the new node. See [n8n's community node docs](https://docs.n8n.io/integrations/community-nodes/installation/) for environment-specific instructions (Docker, npm, etc.).
+
+### n8n Cloud
+
+n8n Cloud only offers [verified community nodes](https://docs.n8n.io/integrations/community-nodes/installation/), and this one is not verified yet. Use the [ready-made workflows](#ready-made-workflows-without-this-node) below instead: they call the same API with n8n's built-in HTTP Request node.
 
 ## Credentials
 
@@ -145,11 +151,17 @@ Another pattern, "summarize a channel's latest video":
 
 1. **Manual Trigger** (or a Schedule/Webhook trigger with a channel handle in the payload).
 2. **GetYouTubeTranscript** node, operation **Get Channel Latest Videos**, `Channel` = `@mkbhd` — returns the channel's metadata and most recent uploads.
-3. A **Set** node (or expression) to pull the top video's ID out of the response.
-4. A second **GetYouTubeTranscript** node, operation **Get Transcript**, `Video` = `{{$json.videos[0].id}}` — returns the full transcript.
-5. Feed the transcript into an **AI/LLM node** (OpenAI, Anthropic, etc.) to summarize it.
+3. A second **GetYouTubeTranscript** node, operation **Get Transcript**, `Video` = `{{ $json.data.videos_sections[0].videos[0].id }}` (the newest video) — returns the full transcript.
+4. Feed the transcript into an **AI/LLM node** (OpenAI, Anthropic, etc.) to summarize it.
 
 Pagination endpoints (`Search YouTube`, `Search Channel Videos`, `List Channel Videos`, `List Playlist Videos`) return an opaque `continuation_token` / `next_page_token` in their response — wire that into a **Loop Over Items** or a manual loop, feeding it back into the `Continuation` / `Page Token` field to walk subsequent pages.
+
+## Ready-made workflows without this node
+
+These use only n8n's built-in nodes, so there is nothing to install. Import the file, then add your API key as described in its note.
+
+- [Transcripts for a list of videos](https://getyoutubetranscript.com/blog/n8n-youtube-transcript-workflow?utm_source=github&utm_medium=readme&utm_campaign=n8n-nodes-getyoutubetranscript): paste several links, and videos that fail come out on their own branch.
+- [Brand mention alerts in Slack](https://getyoutubetranscript.com/workflows/brand-mention-alerts?utm_source=github&utm_medium=readme&utm_campaign=n8n-nodes-getyoutubetranscript): checks the channels you pick every 6 hours and posts each spoken mention with a link to that second.
 
 ## Development
 
