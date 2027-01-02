@@ -130,7 +130,7 @@
         "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ model: \"gpt-4o-mini\", messages: [ { role: \"system\", content: \"Summarize the following YouTube video transcript in 3-4 concise sentences.\" }, { role: \"user\", content: \"Title: \" + $json.data.title + \"\\n\\nTranscript:\\n\" + $json.data.transcript } ] }) }}",
+        "jsonBody": "={{ JSON.stringify({ model: \"gpt-6-luna\", messages: [ { role: \"system\", content: \"Summarize the following YouTube video transcript in 3-4 concise sentences.\" }, { role: \"user\", content: \"Title: \" + $json.data.title + \"\\n\\nTranscript:\\n\" + $json.data.transcript } ] }) }}",
         "options": {}
       },
       "id": "3eb3782b-90cd-46c1-ab62-ea7da953ad98",
